@@ -66,6 +66,8 @@ type BookAsset = {
 };
 
 const bookAssets: Record<string, BookAsset> = {
+  "Chicken & Banana Coloring Book": { cover: "books/upcoming-covers/chicken-banana.webp" },
+  "Kamala’s Journey: The Path to Change": { cover: "books/story-covers/kamala-journey.webp" },
   "Starfish Coloring Book": { cover: "books/coloring-covers/starfish-parade.webp" },
   "Transportation Coloring Book": { cover: "books/coloring-covers/transportation.webp" },
   "Farm Friends Coloring Book": { cover: "books/coloring-covers/farm-friends.webp" },
@@ -86,9 +88,9 @@ const bookAssets: Record<string, BookAsset> = {
   "Graceful Deer": { cover: "books/coloring-covers/graceful-deer.webp" },
   "Laughing Raccoon": { cover: "books/covers/Mockup forest friends/Raccoon Coloring front & back Cover Mockup.jpg" },
   "Quiet Hedgehog": { cover: "books/covers/Mockup forest friends/Hedgehog Coloring front & back Cover Mockup.jpg" },
-  "The Sly Fox": { cover: "books/covers/Mockup forest friends/Fox Coloring front & back Cover Mockup.jpg" },
-  "Tiny Mouse": { cover: "books/covers/Mockup forest friends/Tiny Mouse Coloring Book front & back Cover Mockup.jpg" },
-  "Wise Owl": { cover: "books/covers/Mockup forest friends/Wise Owl Coloring front & back Cover Mockup.jpg" },
+  "The Sly Fox": { cover: "books/upcoming-covers/sly-fox.webp" },
+  "Tiny Mouse": { cover: "books/upcoming-covers/tiny-mouse.webp" },
+  "Wise Owl": { cover: "books/upcoming-covers/wise-owl.webp" },
   "Curious Octopus": { cover: "books/coloring-covers/octopus.webp" },
   "Dolphin": { cover: "books/coloring-covers/dolphin.webp" },
   "Gliding Turtle": { cover: "books/covers/Mockup Ocean wonders/Gliding Turtle Coloring front & back Cover Mockup.jpg" },
@@ -893,6 +895,7 @@ function BooksPage() {
   ];
 
   const coloringBooks = [
+    { category: "Chicken & Banana Series", color: "bg-yellow", books: ["Chicken & Banana Coloring Book"] },
     { category: "Forest Friends", color: "bg-teal", books: ["Busy Squirrel", "Graceful Deer", "Laughing Raccoon", "Quiet Hedgehog", "The Sly Fox", "Tiny Mouse", "Wise Owl"] },
     { category: "Ocean Wonders", color: "bg-pink", books: ["Curious Octopus", "Dolphin Coloring Book", "Dolphin Coloring Book for Kids", "Starfish Coloring Book", "Gliding Turtle", "Jellyfish Ballet", "Smiling Shark", "Starfish Parade"] },
     { category: "Fantasy Creatures", color: "bg-purple", books: ["The Fire-Breathing Dragon", "The Fire Breathing Dragon Coloring Book", "The Mystical Unicorn"] },
