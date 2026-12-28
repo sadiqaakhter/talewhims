@@ -79,6 +79,80 @@ const bookAssets: Record<string, BookAsset> = {
   "Christmas": { cover: "books/covers/Mockup Xmas Coloring Book/Xmas Coloring front & back Cover Mockup.jpg" },
 };
 
+const cozyBooks = [
+  {
+    number: 3,
+    title: "Cozy Little Corners Coloring Book",
+    cover: "/cozy/corners-cover.jpg",
+    description: "Rainy window seats, reading nooks, blanket forts and snug little rooms. A gentle screen-free coloring adventure for children who love cozy moments.",
+    amazon: "https://www.amazon.com/dp/B0H7HB3YSY",
+    previews: ["/cozy/corners-preview.jpg"],
+  },
+  {
+    number: 1,
+    title: "Cute Little Huglets Coloring Book",
+    cover: "/cozy/huglets-cover.jpg",
+    description: "Sweet hugs, comforting friends and adorable animal companions. Big, friendly illustrations make a lovely quiet-time activity.",
+    amazon: "https://www.amazon.com/dp/B0H71L1YGC",
+    previews: ["/cozy/huglets-preview-1.jpg", "/cozy/huglets-preview-2.jpg"],
+  },
+  {
+    number: 2,
+    title: "Cute Pet Pals Coloring Book",
+    cover: "/cozy/pet-pals-cover.jpg",
+    description: "Little animal lovers can color playful pets, cuddly companions and happy everyday moments with their furry friends.",
+    amazon: "https://www.amazon.com/dp/B0H71MM1NL",
+    previews: [],
+  },
+];
+
+function CozySeries() {
+  return (
+    <section id="cozy-series" aria-labelledby="cozy-heading" className="scroll-mt-28 py-16 md:py-24 px-4 sm:px-6 bg-[#f6edff] border-y border-purple/10">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="inline-block rounded-full bg-purple text-white px-5 py-2 text-xs font-black uppercase tracking-[0.2em]">TaleWhims · Cozy Series</span>
+          <h2 id="cozy-heading" className="mt-5 mb-4 text-4xl md:text-6xl text-navy leading-tight">Little pages, cozy moments</h2>
+          <p className="text-lg md:text-xl font-bold text-navy/70">Original, easy-to-color picture books for creative screen-free time. Explore three illustrated paperbacks, each with its own delightful theme.</p>
+          <div className="flex flex-wrap justify-center gap-2 mt-5 text-sm font-bold text-navy">
+            <span className="bg-white rounded-full px-4 py-2">Ages 4–8</span>
+            <span className="bg-white rounded-full px-4 py-2">Bold, friendly designs</span>
+            <span className="bg-white rounded-full px-4 py-2">Gift-ready paperback</span>
+          </div>
+        </div>
+        <div className="grid gap-6 md:grid-cols-3 items-start">
+          {cozyBooks.map((book) => (
+            <article key={book.number} className="relative bg-white rounded-[1.75rem] border border-purple/15 shadow-lg overflow-hidden flex flex-col">
+              <div className="bg-[#efe0fb] p-5">
+                <img src={book.cover} alt={book.title + " front cover"} width={500} height={500} loading="lazy" className="w-full aspect-square object-contain rounded-xl shadow-md" />
+              </div>
+              <div className="flex flex-col p-6 gap-4">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="bg-purple/10 text-purple font-black rounded-full px-3 py-1 text-xs uppercase">Book {book.number}</span>
+                  {book.number === 3 && <span className="bg-yellow text-navy px-3 py-1 rounded-full text-xs font-black uppercase">Featured</span>}
+                  <span className="text-navy/60 font-bold text-xs">Paperback</span>
+                </div>
+                <h3 className="text-2xl md:text-3xl leading-tight text-navy">{book.title}</h3>
+                <p className="text-navy/70 font-semibold leading-relaxed">{book.description}</p>
+                <a href={book.amazon} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full rounded-xl bg-amazon text-navy px-4 py-4 font-black text-lg hover:shadow-md focus-visible:outline-4 focus-visible:outline-purple">View on Amazon <ExternalLink size={18} /></a>
+                {book.previews.length > 0 && (
+                  <details className="rounded-xl bg-cream border border-purple/15 px-3 py-3">
+                    <summary className="cursor-pointer font-bold text-navy text-center">Peek inside</summary>
+                    <div className="grid gap-3 pt-3">
+                      {book.previews.map((src, index) => <img key={src} src={src} alt={book.title + " sample artwork " + (index + 1)} loading="lazy" className="w-full rounded-lg object-contain" />)}
+                    </div>
+                  </details>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-center text-navy/60 font-semibold">For parents, caregivers and teachers: choose a favorite theme. Amazon displays current price, availability and delivery information.</p>
+      </div>
+    </section>
+  );
+}
+
 const playlistLinks = {
   originalSongs: "https://www.youtube.com/playlist?list=PLC8dnaJd9DUaldB9VRuNHAG5yLxY_Dt-i",
   nurseryRhymes: "https://www.youtube.com/playlist?list=PLC8dnaJd9DUaZlS5KzJOswvK2PHKXF1o6",
@@ -111,6 +185,10 @@ export default function App() {
   useEffect(() => {
     const consent = localStorage.getItem("talewhims-cookie-consent");
     if (consent) setCookieConsent(true);
+    if (currentPage === "home" && window.location.hash === "#cozy-series") {
+      const timer = window.setTimeout(() => document.getElementById("cozy-series")?.scrollIntoView({ behavior: "smooth" }), 120);
+      return () => window.clearTimeout(timer);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentPage]);
 
@@ -415,6 +493,8 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
           </motion.div>
         </div>
       </section>
+
+      <CozySeries />
 
       {/* Series Grid */}
       <section className="py-24 px-6 bg-cream">
@@ -867,6 +947,8 @@ function BooksPage() {
           Storybooks
         </button>
       </div>
+
+      {activeTab === "coloring" && (ageFilter === "all" || ageFilter === "4-8") && <div className="mb-20 rounded-3xl overflow-hidden"><CozySeries /></div>}
 
       <AnimatePresence mode="wait">
         <motion.div 
