@@ -46,7 +46,6 @@ const amazonBookLinks: Record<string, string> = {
   "Farm Friends Coloring Book": "https://www.amazon.com/dp/B0H6JY4NKF",
   "The Fire Breathing Dragon Coloring Book": "https://www.amazon.com/dp/B0H6JQGSJ1",
   "Animal Adventure Coloring Book": "https://www.amazon.com/dp/B0H666VLTW",
-  "Dolphin Coloring Book for Kids": "https://www.amazon.com/dp/B0DNFFKBRJ",
   "Curious Octopus": "https://www.amazon.com/dp/B0H5RN954H",
   "Graceful Deer": "https://www.amazon.com/dp/B0DNFJKFXK",
   "Cat Coloring Book for Kids": "https://www.amazon.com/dp/B0DNJ4LFKN",
@@ -899,7 +898,7 @@ function BooksPage() {
   const coloringBooks = [
     { category: "Chicken & Banana Series", color: "bg-yellow", books: ["Chicken & Banana Coloring Book"] },
     { category: "Forest Friends", color: "bg-teal", books: ["Busy Squirrel", "Graceful Deer", "Laughing Raccoon", "Quiet Hedgehog", "The Sly Fox", "Tiny Mouse", "Wise Owl"] },
-    { category: "Ocean Wonders", color: "bg-pink", books: ["Curious Octopus", "Dolphin Coloring Book", "Dolphin Coloring Book for Kids", "Starfish Coloring Book", "Gliding Turtle", "Jellyfish Ballet", "Smiling Shark", "Starfish Parade"] },
+    { category: "Ocean Wonders", color: "bg-pink", books: ["Curious Octopus", "Dolphin Coloring Book", "Starfish Coloring Book", "Gliding Turtle", "Jellyfish Ballet", "Smiling Shark", "Starfish Parade"] },
     { category: "Fantasy Creatures", color: "bg-purple", books: ["The Fire-Breathing Dragon", "The Fire Breathing Dragon Coloring Book", "The Mystical Unicorn"] },
     { category: "Kawaii & Cute", color: "bg-yellow", books: ["Farm Friends Coloring Book", "Animal Adventure Coloring Book", "Food Fun Coloring Book", "Kawaii Farm Friends", "Kawaii Animal Adventures", "Cute Pizza", "Cupcakes"] },
     { category: "Cute Animals", color: "bg-coral", books: ["Cute Dog", "Cat Coloring Book for Kids", "Cute Cat", "Penguin", "Christmas Penguin"] },
