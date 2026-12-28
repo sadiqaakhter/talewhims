@@ -66,6 +66,7 @@ type BookAsset = {
 };
 
 const bookAssets: Record<string, BookAsset> = {
+  "Little STEM Missions Activity Book": { cover: "books/upcoming-covers/little-stem-missions.webp", ages: "Ages 5–8" },
   "Chicken & Banana Coloring Book": { cover: "books/upcoming-covers/chicken-banana.webp" },
   "Kamala’s Journey: The Path to Change": { cover: "books/story-covers/kamala-journey.webp" },
   "Starfish Coloring Book": { cover: "books/coloring-covers/starfish-parade.webp" },
@@ -891,6 +892,7 @@ function WatchPage() {
 // --- BOOKS PAGE Component ---
 function BooksPage() {
   const activityBooks = [
+    { category: "STEM Missions Series", color: "bg-teal", books: ["Little STEM Missions Activity Book"] },
     { category: "I Am Amazing Series", color: "bg-yellow", books: ["I Am Amazing: Eddy the Elephant"] }
   ];
 
