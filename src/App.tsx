@@ -35,7 +35,6 @@ const amazonBookLinks: Record<string, string> = {
   "The Underdog's Triumph": "https://www.amazon.com/Underdogs-Victory-Inspiring-Perseverance-determination/dp/B0DKCYBPPC",
   "Spot's Big Game": "https://www.amazon.com/Spots-Big-Game-Dalmatians-Heartwarming/dp/B0DK9GSX6Q",
   "Inspiring Legendary Baseball Stories": "https://www.amazon.com/Legendary-Baseball-Stories-Kids-Adventures-ebook/dp/B0DKFZ7V56",
-  "Oliver and the Wise Oak Tree": "https://www.amazon.com/Brave-Oliver-Wise-Oak-Tree-ebook/dp/B0CW19PD8Q",
   "Ella's Big Dream": "https://www.amazon.com/Ellas-Big-Dream-Adventures-Imaginative/dp/B0DKNZ88Q2",
   "Benny the Brave Little Bunny": "https://www.amazon.com/Benny-Brave-Little-Bunny-Overcoming-ebook/dp/B0DK7R1K9Y",
   "Jamie's Speedy Dream": "https://www.amazon.com/Inspiring-Autism-Story-Speedy-Dream-ebook/dp/B0CX5H5L5T",
@@ -58,7 +57,7 @@ const amazonBookLinks: Record<string, string> = {
 
 type AgeFilter = "all" | "4-8" | "8-12" | "12+";
 
-const kindleTitles = new Set(["Benny the Brave Little Bunny", "Jamie's Speedy Dream", "Oliver and the Wise Oak Tree", "Inspiring Legendary Baseball Stories"]);
+const kindleTitles = new Set(["Benny the Brave Little Bunny", "Jamie's Speedy Dream", "Inspiring Legendary Baseball Stories"]);
 
 type BookAsset = {
   cover: string;
@@ -67,6 +66,12 @@ type BookAsset = {
 };
 
 const bookAssets: Record<string, BookAsset> = {
+  "Benny the Brave Little Bunny": { cover: "books/story-covers/benny.webp" },
+  "Jamie's Speedy Dream": { cover: "books/story-covers/jamies-speedy-dream.webp" },
+  "Ella's Big Dream": { cover: "books/story-covers/ellas-big-dream.webp" },
+  "The Underdog's Triumph": { cover: "books/story-covers/underdogs-triumph.webp" },
+  "Spot's Big Game": { cover: "books/story-covers/spots-big-game.webp" },
+  "Little Poodle Bravery": { cover: "books/story-covers/little-poodle-bravery.webp" },
   "Butterfly Mosaic Coloring Book": { cover: "books/covers/Mockup Mosaic Coloring Books/Butterfly Mosaic Coloring Page.jpg", ages: "Ages 8-12" },
   "I Am Amazing: Eddy the Elephant": { cover: "freebies/eddy-book-cover.jpg", ages: "Ages 4-8" },
   "Busy Squirrel": { cover: "books/covers/Mockup forest friends/Busy Squirrel front & back Cover Mockup.jpg" },
@@ -544,7 +549,7 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8 items-stretch">
             <FeaturedBook color="bg-coral" title="Benny the Brave Little Bunny" />
             <FeaturedBook color="bg-yellow" title="Jamie's Speedy Dream" />
-            <FeaturedBook color="bg-teal" title="Oliver and the Wise Oak Tree" />
+            <FeaturedBook color="bg-teal" title="Ella's Big Dream" />
             <FeaturedBook color="bg-pink" title="The Fire-Breathing Dragon Coloring Book" />
           </div>
           
@@ -892,7 +897,7 @@ function BooksPage() {
   ];
 
   const storyBooks = [
-    { category: "Sports & Inspiration", color: "bg-navy text-white", books: ["The Underdog's Triumph", "Spot's Big Game", "Inspiring Legendary Baseball Stories", "Oliver and the Wise Oak Tree"] },
+    { category: "Sports & Inspiration", color: "bg-navy text-white", books: ["The Underdog's Triumph", "Spot's Big Game", "Inspiring Legendary Baseball Stories"] },
     { category: "Adventure & Space", color: "bg-purple text-white", books: ["Ella's Big Dream"] },
     { category: "Leadership & Inspiration", color: "bg-teal", books: ["Kamala’s Journey: The Path to Change"] },
     { category: "Moral Stories", color: "bg-yellow", books: ["Benny the Brave Little Bunny", "Jamie's Speedy Dream", "Little Poodle Bravery"] }
