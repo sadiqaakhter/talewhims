@@ -88,6 +88,7 @@ const bookAssets: Record<string, BookAsset> = {
   "Smiling Shark": { cover: "books/covers/Mockup Ocean wonders/Smiling Shark Coloring front & back Cover Mockup.jpg" },
   "Starfish Parade": { cover: "books/covers/Mockup Ocean wonders/Starfish Parade Coloring front & back Cover Mockup.jpg" },
   "The Fire-Breathing Dragon": { cover: "books/covers/Mockup fantasy creature series/The Fire-Breathing Dragon Coloring front & back Cover  Mockup.jpg" },
+  "The Fire-Breathing Dragon Coloring Book": { cover: "books/covers/Mockup fantasy creature series/The Fire-Breathing Dragon Coloring front & back Cover  Mockup.jpg" },
   "The Mystical Unicorn": { cover: "books/covers/Mockup fantasy creature series/The Mystical Unicorn Coloring front & back Cover Mockup.jpg" },
   "Cute Dog": { cover: "books/covers/MOCKUP Cute Animals/Cute dog Coloring Book Mockup.jpg" },
   "Cute Cat": { cover: "books/covers/MOCKUP Cute Animals/Cat Coloring Book  Mockup.jpg" },
@@ -130,36 +131,36 @@ const cozyBooks = [
 
 function CozySeries() {
   return (
-    <section id="cozy-series" aria-labelledby="cozy-heading" className="scroll-mt-20 py-16 md:py-14 px-4 sm:px-6 bg-[#f6edff] border-y border-purple/10">
+    <section id="cozy-series" aria-labelledby="cozy-heading" className="scroll-mt-20 py-8 md:py-10 px-4 sm:px-6 bg-[#f6edff] border-y border-purple/10">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-6">
           <span className="inline-block rounded-full bg-purple text-white px-5 py-2 text-xs font-black uppercase tracking-[0.2em]">TaleWhims · Cozy Series</span>
-          <h2 id="cozy-heading" className="mt-5 mb-4 text-3xl md:text-4xl text-navy leading-tight">Little pages, cozy moments</h2>
-          <p className="text-lg md:text-xl font-bold text-navy/70">Original, easy-to-color picture books for creative screen-free time. Explore three illustrated paperbacks, each with its own delightful theme.</p>
+          <h2 id="cozy-heading" className="mt-5 mb-4 text-2xl md:text-3xl text-navy leading-tight">Little pages, cozy moments</h2>
+          <p className="text-sm md:text-base font-bold text-navy/70">Original, easy-to-color picture books for creative screen-free time. Explore three illustrated paperbacks, each with its own delightful theme.</p>
           <div className="flex flex-wrap justify-center gap-2 mt-5 text-sm font-bold text-navy">
             <span className="bg-white rounded-full px-4 py-2">Ages 4–8</span>
             <span className="bg-white rounded-full px-4 py-2">Bold, friendly designs</span>
             <span className="bg-white rounded-full px-4 py-2">Gift-ready paperback</span>
           </div>
         </div>
-        <div className="grid gap-6 md:grid-cols-3 items-start">
+        <div className="grid grid-cols-2 min-[600px]:grid-cols-3 gap-3 sm:gap-4 max-w-2xl mx-auto items-start">
           {cozyBooks.map((book) => (
-            <article key={book.number} className="relative bg-white rounded-[1.75rem] border border-purple/15 shadow-lg overflow-hidden flex flex-col">
-              <div className="bg-[#efe0fb] p-5">
-                <img src={book.cover} alt={book.title + " front cover"} width={500} height={500} loading="lazy" className="w-full aspect-square object-contain rounded-xl shadow-md" />
+            <article key={book.number} className="relative bg-white rounded-xl border border-purple/15 shadow-lg overflow-hidden flex flex-col">
+              <div className="bg-[#efe0fb] p-2">
+                <img src={book.cover} alt={book.title + " front cover"} width={500} height={500} loading="lazy" className="w-full h-32 min-[500px]:h-40 object-contain rounded-lg" />
               </div>
-              <div className="flex flex-col p-6 gap-4">
+              <div className="flex flex-col p-3 gap-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="bg-purple/10 text-purple font-black rounded-full px-3 py-1 text-xs uppercase">Book {book.number}</span>
                   {book.number === 3 && <span className="bg-yellow text-navy px-3 py-1 rounded-full text-xs font-black uppercase">Featured</span>}
                   <span className="text-navy/60 font-bold text-xs">Paperback</span>
                 </div>
-                <h3 className="text-2xl md:text-3xl leading-tight text-navy">{book.title}</h3>
-                <p className="text-navy/70 font-semibold leading-relaxed">{book.description}</p>
-                <a href={book.amazon} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full rounded-xl bg-amazon text-navy px-4 py-4 font-black text-lg hover:shadow-md focus-visible:outline-4 focus-visible:outline-purple">View on Amazon <ExternalLink size={18} /></a>
+                <h3 className="text-sm sm:text-base leading-snug text-navy">{book.title}</h3>
+                <p className="text-xs text-navy/70 font-semibold leading-relaxed">{book.description}</p>
+                <a href={book.amazon} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 w-full rounded-xl bg-amazon text-navy px-2 py-2.5 font-extrabold text-xs sm:text-sm hover:shadow-md focus-visible:outline-4 focus-visible:outline-purple">View on Amazon <ExternalLink size={14} /></a>
                 {book.previews.length > 0 && (
-                  <details className="rounded-xl bg-cream border border-purple/15 px-3 py-3">
-                    <summary className="cursor-pointer font-bold text-navy text-center">Peek inside</summary>
+                  <details className="rounded-xl bg-cream border border-purple/15 px-2 py-2">
+                    <summary className="cursor-pointer text-xs font-bold text-navy text-center">Peek inside</summary>
                     <div className="grid gap-3 pt-3">
                       {book.previews.map((src, index) => <img key={src} src={src} alt={book.title + " sample artwork " + (index + 1)} loading="lazy" className="w-full rounded-lg object-contain" />)}
                     </div>
@@ -546,11 +547,11 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
             <p className="text-xl font-bold text-navy/50">Original illustrated books by Sadiqa Akhter — available on Amazon</p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8 items-stretch">
-            <FeaturedBook color="bg-coral" title="Benny the Brave Little Bunny" />
-            <FeaturedBook color="bg-yellow" title="Jamie's Speedy Dream" />
-            <FeaturedBook color="bg-teal" title="Ella's Big Dream" />
-            <FeaturedBook color="bg-pink" title="The Fire-Breathing Dragon Coloring Book" />
+          <div className="grid grid-cols-2 min-[700px]:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mb-6 items-stretch">
+            <FeaturedBook title="Benny the Brave Little Bunny" />
+            <FeaturedBook title="Jamie's Speedy Dream" />
+            <FeaturedBook title="Ella's Big Dream" />
+            <FeaturedBook title="The Fire-Breathing Dragon Coloring Book" />
           </div>
           
           <div className="flex justify-center">
@@ -812,14 +813,12 @@ function SeriesCard({ color, icon, title, desc, href = YOUTUBE_CHANNEL_URL, cta 
   );
 }
 
-function FeaturedBook({ color, title }: { color: string, title: string }) {
+function FeaturedBook({ title }: { title: string }) {
   const isColoring = title.toLowerCase().includes("coloring book");
   return (
     <BookCard 
       book={title} 
       type={isColoring ? "coloring" : "story"} 
-      colorClass={color}
-      featured
     />
   );
 }
@@ -939,43 +938,43 @@ function BooksPage() {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-12 px-6 max-w-6xl mx-auto">
-      <div className="text-center mb-12 space-y-8 max-w-4xl mx-auto">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-8 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div className="text-center mb-6 space-y-3 max-w-3xl mx-auto">
         <motion.h1 
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="text-3xl md:text-4xl mb-6"
+          className="text-2xl md:text-3xl mb-3"
         >
           Stories You Can Hold 📚
         </motion.h1>
-        <p className="text-xl md:text-3xl font-bold text-navy/50">Original illustrated coloring books and storybooks by Sadiqa Akhter. New books are published one by one, with more coming soon.</p>
+        <p className="text-sm md:text-base font-semibold text-navy/70">Original illustrated coloring books and storybooks by Sadiqa Akhter. New books are published one by one, with more coming soon.</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex justify-center flex-wrap gap-4 mb-10">
+      <div className="flex justify-center flex-wrap gap-2 mb-4">
         <button 
           onClick={() => setActiveTab("coloring")}
-          className={`px-7 py-3 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "coloring" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
+          className={`px-4 py-2 rounded-full font-bold text-sm transition-all shadow-sm ${activeTab === "coloring" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
         >
           Coloring Books
         </button>
         <button 
           onClick={() => setActiveTab("activity")}
-          className={`px-7 py-3 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "activity" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
+          className={`px-4 py-2 rounded-full font-bold text-sm transition-all shadow-sm ${activeTab === "activity" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
         >
           Activity Books
         </button>
         <button 
           onClick={() => setActiveTab("story")}
-          className={`px-7 py-3 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "story" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
+          className={`px-4 py-2 rounded-full font-bold text-sm transition-all shadow-sm ${activeTab === "story" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
         >
           Storybooks
         </button>
       </div>
 
-      <div className="flex items-center justify-center flex-wrap gap-3 mb-10" aria-label="Book availability">
-        <button onClick={() => setShowUpcoming(false)} aria-pressed={!showUpcoming} className={`rounded-full px-5 py-2 font-bold border ${!showUpcoming ? "bg-navy text-white" : "bg-white text-navy border-navy/20"}`}>On Amazon</button>
-        <button onClick={() => setShowUpcoming(true)} aria-pressed={showUpcoming} className={`rounded-full px-5 py-2 font-bold border ${showUpcoming ? "bg-navy text-white" : "bg-white text-navy border-navy/20"}`}>Coming soon</button>
+      <div className="flex items-center justify-center flex-wrap gap-2 mb-5" aria-label="Book availability">
+        <button onClick={() => setShowUpcoming(false)} aria-pressed={!showUpcoming} className={`rounded-full px-4 py-1.5 text-sm font-bold border ${!showUpcoming ? "bg-navy text-white" : "bg-white text-navy border-navy/20"}`}>On Amazon</button>
+        <button onClick={() => setShowUpcoming(true)} aria-pressed={showUpcoming} className={`rounded-full px-4 py-1.5 text-sm font-bold border ${showUpcoming ? "bg-navy text-white" : "bg-white text-navy border-navy/20"}`}>Coming soon</button>
       </div>
       {activeTab === "coloring" && !showUpcoming && (ageFilter === "all" || ageFilter === "4-8") && <div className="mb-12 rounded-3xl overflow-hidden"><CozySeries /></div>}
       {activeSections.length === 0 && <p className="text-center text-navy/70 py-4">{showUpcoming ? "More books are being prepared. Please check back soon." : "These books are coming soon. Explore our other collections in the meantime."}</p>}
@@ -987,34 +986,23 @@ function BooksPage() {
           initial="hidden"
           animate="visible"
           exit={{ opacity: 0, y: -20 }}
-          className="space-y-16"
+          className="grid grid-cols-2 min-[700px]:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto items-stretch"
         >
-          {activeSections.map((section, idx) => (
-            <div key={idx} className="space-y-8">
-              <h2 className="text-3xl md:text-4xl text-navy inline-flex items-center gap-6">
-                <span className="w-4 h-16 bg-pink rounded-full block" />
-                {section.category}
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
-                {section.books.map((book, bIdx) => (
-                  <BookCard 
-                    key={bIdx} 
-                    book={book} 
-                    type={activeTab} 
-                    colorClass={section.color}
-                    featured
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
+          {activeSections.flatMap((section) => section.books.map((book) => (
+            <BookCard
+              key={book}
+              book={book}
+              type={activeTab}
+              category={section.category}
+            />
+          )))}
         </motion.div>
       </AnimatePresence>
  
-      <div className="mt-16 pt-12 border-t-8 border-navy/5 flex justify-center text-center">
-        <div className="space-y-10 max-w-2xl">
-          <h2 className="text-3xl md:text-4xl">Love our library?</h2>
-          <a href={AMAZON_AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="inline-block bg-amazon text-white px-8 py-4 rounded-[2rem] font-display text-3xl shadow-2xl hover:-rotate-2 hover:scale-105 active:scale-95 transition-all">
+      <div className="mt-8 pt-6 border-t border-navy/5 flex justify-center text-center">
+        <div className="space-y-4 max-w-2xl">
+          <h2 className="text-xl md:text-2xl">Love our library?</h2>
+          <a href={AMAZON_AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="inline-block bg-amazon text-white px-5 py-3 rounded-xl font-bold text-sm shadow-2xl hover:-rotate-2 hover:scale-105 active:scale-95 transition-all">
             Shop All Books on Amazon →
           </a>
         </div>
@@ -1023,100 +1011,48 @@ function BooksPage() {
   );
 }
 
-function BookCard({ book, type, colorClass, featured = false }: { book: string; type: "coloring" | "activity" | "story"; colorClass: string; featured?: boolean }) {
+function BookCard({ book, type, category }: { book: string; type: "coloring" | "activity" | "story"; category?: string }) {
   const [imageError, setImageError] = useState(false);
   const amazonUrl = amazonBookLinks[book];
   const asset = bookAssets[book];
   const coverUrl = asset?.cover;
-  const aplusUrl = asset?.aplus;
   const isPublished = Boolean(amazonUrl);
-
   return (
-    <motion.div
-      variants={{
-        hidden: { y: 20, opacity: 0 },
-        visible: { y: 0, opacity: 1 }
-      }}
-      whileHover={{ y: -6 }}
-      className="min-w-0 h-full bg-white rounded-2xl shadow-lg border border-navy/5 overflow-hidden group hover:shadow-2xl transition-all"
+    <motion.article
+      variants={{ hidden: { y: 12, opacity: 0 }, visible: { y: 0, opacity: 1 } }}
+      className="min-w-0 h-full flex flex-col bg-white rounded-xl shadow-sm border border-navy/10 overflow-hidden group hover:shadow-lg transition-shadow"
     >
-      <div className={`grid min-w-0 h-full ${featured ? "grid-cols-1 grid-rows-[auto_1fr]" : "grid-cols-1 md:grid-cols-[minmax(0,210px)_minmax(0,1fr)]"}`}>
-        <div className={`relative min-w-0 bg-cream ${featured ? "p-4" : "p-4 md:p-5"}`}>
-          <div className={`relative ${featured ? "aspect-square" : "aspect-[3/4]"} rounded-xl overflow-hidden bg-white shadow-inner`}>
-            {coverUrl && !imageError ? (
-              <img
-                src={coverUrl}
-                alt={`${book} book cover`}
-                className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-700"
-                onError={() => setImageError(true)}
-              />
-            ) : (
-              <div className={`w-full h-full ${colorClass} flex flex-col items-center justify-center p-6 text-center`}>
-                <BookIcon size={54} className="mb-5 opacity-20" />
-                <span className="font-display text-xl text-navy opacity-70 leading-tight">{book}</span>
-              </div>
-            )}
-          </div>
-          {!isPublished && !featured && (
-            <span className="absolute top-7 left-7 bg-pink text-white px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg">
-              Coming Soon
-            </span>
+      <div className="bg-cream p-2">
+        <div className="h-32 min-[500px]:h-40 min-[900px]:h-44 rounded-lg overflow-hidden bg-white flex items-center justify-center">
+          {coverUrl && !imageError ? (
+            <img src={coverUrl} alt={`${book} book cover`} className="w-full h-full object-contain" onError={() => setImageError(true)} />
+          ) : (
+            <div className="w-full h-full bg-navy/5 flex flex-col items-center justify-center gap-1 p-2 text-center text-navy/65">
+              <BookIcon size={26} className="opacity-40" />
+              <span className="text-xs font-bold">Cover coming soon</span>
+            </div>
           )}
         </div>
-
-        <div className={`min-w-0 flex flex-col ${featured ? "p-5 gap-4" : "p-6 md:p-7 gap-5"}`}>
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="bg-yellow/35 text-navy px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest">
-                {asset?.ages || (kindleTitles.has(book) || type === "story" ? "Storybook" : type === "activity" ? "Activity Book" : "Coloring Book")}
-              </span>
-              <span className={`px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest ${isPublished ? "bg-amazon/15 text-amazon" : "bg-pink/10 text-pink"}`}>
-                {isPublished ? (kindleTitles.has(book) ? "Kindle on Amazon" : "On Amazon") : "Coming Soon"}
-              </span>
-            </div>
-            <h3 className={`font-display text-navy leading-tight break-words ${featured ? "text-2xl" : "text-3xl md:text-4xl"}`}>
-              {!isPublished && !featured && <span className="text-pink">Coming Soon: </span>}
-              {book}
-            </h3>
-            <p className="text-navy/60 font-bold leading-relaxed break-words">
-              {type === "coloring"
-                ? "A playful TaleWhims coloring book made for little hands, bright imagination, and screen-free creative time."
-                : type === "activity"
-                  ? "A confidence-building TaleWhims activity book with coloring pages, gentle prompts, and self-esteem fun."
-                  : "A warm TaleWhims storybook with gentle lessons, expressive characters, and big-hearted learning."}
-            </p>
-          </div>
-
-          {aplusUrl ? (
-            <div className="rounded-xl overflow-hidden bg-cream border border-navy/5">
-              <img src={aplusUrl} alt={`${book} A+ content`} className="w-full h-36 object-cover" />
-            </div>
-          ) : !featured ? (
-            <div className="rounded-xl bg-cream border border-dashed border-navy/15 px-5 py-4 text-sm font-black uppercase tracking-widest text-navy/35">
-              A+ content image will be added later
-            </div>
-          ) : null}
-
-          <div className="mt-auto">
-            {isPublished ? (
-              <a
-                href={amazonUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex w-full ${featured ? "px-3 text-lg" : "md:w-auto px-8 text-xl"} bg-amazon hover:bg-[#e68a00] text-white py-4 rounded-2xl font-display text-center transition-all shadow-lg active:scale-95 items-center justify-center gap-2`}
-              >
-                View on Amazon <ShoppingCart size={20} />
-              </a>
-            ) : (
-              <div className={`inline-flex w-full ${featured ? "px-3 text-lg" : "md:w-auto px-8 text-xl"} bg-navy/10 text-navy/45 py-4 rounded-2xl font-display text-center shadow-inner items-center justify-center gap-3`}>
-                Coming Soon
-              </div>
-            )}
-            {book === "Kamala’s Journey: The Path to Change" && <a className="block text-center text-sm font-bold text-navy underline mt-2" href="https://www.amazon.com/dp/B0DKFVFFVN" target="_blank" rel="noopener noreferrer">Kindle edition</a>}
-          </div>
+      </div>
+      <div className="min-w-0 flex flex-col flex-1 p-2.5 sm:p-3 gap-2">
+        <span className={`text-[10px] leading-tight font-black uppercase tracking-wide text-navy/65`}>{category || (type === "story" ? "Storybook" : type === "activity" ? "Activity Book" : "Coloring Book")}</span>
+        <h3 className="font-display text-sm sm:text-base leading-snug break-words text-navy">{book}</h3>
+        <span className={`text-[11px] leading-tight font-extrabold ${isPublished ? "text-[#995900]" : "text-pink"}`}>
+          {isPublished ? (kindleTitles.has(book) ? "Kindle on Amazon" : "On Amazon") : "Coming soon"}
+        </span>
+        {asset?.aplus && <img src={asset.aplus} alt={`${book} A+ content`} className="w-full h-20 object-contain rounded-md" />}
+        <div className="mt-auto pt-1">
+          {isPublished ? (
+            <a href={amazonUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1 w-full bg-amazon hover:bg-[#e68a00] text-navy px-2 py-2.5 rounded-lg text-xs sm:text-sm font-extrabold text-center leading-tight">
+              View on Amazon <ShoppingCart size={14} className="shrink-0" />
+            </a>
+          ) : (
+            <span className="block rounded-lg py-2.5 px-2 bg-navy/5 text-navy/60 text-xs font-bold text-center">Coming soon</span>
+          )}
+          {book === "Kamala’s Journey: The Path to Change" && <a className="block text-center text-xs font-bold text-navy underline mt-2" href="https://www.amazon.com/dp/B0DKFVFFVN" target="_blank" rel="noopener noreferrer">Kindle edition</a>}
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
