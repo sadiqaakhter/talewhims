@@ -524,7 +524,7 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
             <p className="text-xl font-bold text-navy/50">Original illustrated books by Sadiqa Akhter — available on Amazon</p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-16 items-stretch">
             <FeaturedBook color="bg-coral" title="Benny the Brave Little Bunny" />
             <FeaturedBook color="bg-yellow" title="Jamie's Speedy Dream" />
             <FeaturedBook color="bg-teal" title="Oliver and the Wise Oak Tree" />
@@ -796,7 +796,8 @@ function FeaturedBook({ color, title }: { color: string, title: string }) {
     <BookCard 
       book={title} 
       type={isColoring ? "coloring" : "story"} 
-      colorClass={color} 
+      colorClass={color}
+      featured
     />
   );
 }
@@ -992,7 +993,7 @@ function BooksPage() {
   );
 }
 
-function BookCard({ book, type, colorClass }: { book: string; type: "coloring" | "activity" | "story"; colorClass: string }) {
+function BookCard({ book, type, colorClass, featured = false }: { book: string; type: "coloring" | "activity" | "story"; colorClass: string; featured?: boolean }) {
   const [imageError, setImageError] = useState(false);
   const amazonUrl = amazonBookLinks[book];
   const asset = bookAssets[book];
@@ -1007,11 +1008,11 @@ function BookCard({ book, type, colorClass }: { book: string; type: "coloring" |
         visible: { y: 0, opacity: 1 }
       }}
       whileHover={{ y: -6 }}
-      className="bg-white rounded-2xl shadow-lg border border-navy/5 overflow-hidden group hover:shadow-2xl transition-all"
+      className="min-w-0 h-full bg-white rounded-2xl shadow-lg border border-navy/5 overflow-hidden group hover:shadow-2xl transition-all"
     >
-      <div className="grid grid-cols-1 md:grid-cols-[210px_1fr] h-full">
-        <div className="relative bg-cream p-4 md:p-5">
-          <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-white shadow-inner">
+      <div className={`grid min-w-0 h-full ${featured ? "grid-cols-1 grid-rows-[auto_1fr]" : "grid-cols-1 md:grid-cols-[minmax(0,210px)_minmax(0,1fr)]"}`}>
+        <div className={`relative min-w-0 bg-cream ${featured ? "p-4" : "p-4 md:p-5"}`}>
+          <div className={`relative ${featured ? "aspect-square" : "aspect-[3/4]"} rounded-xl overflow-hidden bg-white shadow-inner`}>
             {coverUrl && !imageError ? (
               <img
                 src={coverUrl}
@@ -1026,14 +1027,14 @@ function BookCard({ book, type, colorClass }: { book: string; type: "coloring" |
               </div>
             )}
           </div>
-          {!isPublished && (
+          {!isPublished && !featured && (
             <span className="absolute top-7 left-7 bg-pink text-white px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg">
               Coming Soon
             </span>
           )}
         </div>
 
-        <div className="p-6 md:p-7 flex flex-col gap-5">
+        <div className={`min-w-0 flex flex-col ${featured ? "p-5 gap-4" : "p-6 md:p-7 gap-5"}`}>
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="bg-yellow/35 text-navy px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest">
@@ -1043,11 +1044,11 @@ function BookCard({ book, type, colorClass }: { book: string; type: "coloring" |
                 {isPublished ? "Available" : "Coming Soon"}
               </span>
             </div>
-            <h3 className="font-display text-3xl md:text-4xl text-navy leading-tight">
-              {!isPublished && <span className="text-pink">Coming Soon: </span>}
+            <h3 className={`font-display text-navy leading-tight break-words ${featured ? "text-2xl" : "text-3xl md:text-4xl"}`}>
+              {!isPublished && !featured && <span className="text-pink">Coming Soon: </span>}
               {book}
             </h3>
-            <p className="text-navy/60 font-bold leading-relaxed">
+            <p className="text-navy/60 font-bold leading-relaxed break-words">
               {type === "coloring"
                 ? "A playful TaleWhims coloring book made for little hands, bright imagination, and screen-free creative time."
                 : type === "activity"
@@ -1060,11 +1061,11 @@ function BookCard({ book, type, colorClass }: { book: string; type: "coloring" |
             <div className="rounded-xl overflow-hidden bg-cream border border-navy/5">
               <img src={aplusUrl} alt={`${book} A+ content`} className="w-full h-36 object-cover" />
             </div>
-          ) : (
+          ) : !featured ? (
             <div className="rounded-xl bg-cream border border-dashed border-navy/15 px-5 py-4 text-sm font-black uppercase tracking-widest text-navy/35">
               A+ content image will be added later
             </div>
-          )}
+          ) : null}
 
           <div className="mt-auto">
             {isPublished ? (
@@ -1072,12 +1073,12 @@ function BookCard({ book, type, colorClass }: { book: string; type: "coloring" |
                 href={amazonUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full md:w-auto bg-amazon hover:bg-[#e68a00] text-white px-8 py-4 rounded-2xl font-display text-xl text-center transition-all shadow-lg active:scale-95 items-center justify-center gap-3"
+                className={`inline-flex w-full ${featured ? "px-3 text-lg" : "md:w-auto px-8 text-xl"} bg-amazon hover:bg-[#e68a00] text-white py-4 rounded-2xl font-display text-center transition-all shadow-lg active:scale-95 items-center justify-center gap-2`}
               >
                 Buy on Amazon <ShoppingCart size={22} />
               </a>
             ) : (
-              <div className="inline-flex w-full md:w-auto bg-navy/10 text-navy/45 px-8 py-4 rounded-2xl font-display text-xl text-center shadow-inner items-center justify-center gap-3">
+              <div className={`inline-flex w-full ${featured ? "px-3 text-lg" : "md:w-auto px-8 text-xl"} bg-navy/10 text-navy/45 py-4 rounded-2xl font-display text-center shadow-inner items-center justify-center gap-3`}>
                 Coming Soon
               </div>
             )}
