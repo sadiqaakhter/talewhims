@@ -31,7 +31,7 @@ const amazonBookLinks: Record<string, string> = {
   "Cute Transport": "https://www.amazon.com/Transport-Coloring-Book-Kids-Enthusiasts/dp/B0DNSHQB5C",
   "Cute Girl": "https://www.amazon.com/Cute-Girl-Coloring-Book-Kids/dp/B0DNF6JT4R",
   "Christmas": "https://www.amazon.com/Kawaii-Christmas-Coloring-Book-Teens/dp/B0DJF25XMC",
-  "Starfish Parade": "https://www.amazon.com/Starfish-Coloring-Book-Creativity-Ocean-Themed/dp/B0DNJ4B64F",
+  "Starfish Coloring Book": "https://www.amazon.com/dp/B0DNJ4B64F",
   "The Underdog's Triumph": "https://www.amazon.com/Underdogs-Victory-Inspiring-Perseverance-determination/dp/B0DKCYBPPC",
   "Spot's Big Game": "https://www.amazon.com/Spots-Big-Game-Dalmatians-Heartwarming/dp/B0DK9GSX6Q",
   "Inspiring Legendary Baseball Stories": "https://www.amazon.com/Legendary-Baseball-Stories-Kids-Adventures-ebook/dp/B0DKFZ7V56",
@@ -39,10 +39,26 @@ const amazonBookLinks: Record<string, string> = {
   "Ella's Big Dream": "https://www.amazon.com/Ellas-Big-Dream-Adventures-Imaginative/dp/B0DKNZ88Q2",
   "Benny the Brave Little Bunny": "https://www.amazon.com/Benny-Brave-Little-Bunny-Overcoming-ebook/dp/B0DK7R1K9Y",
   "Jamie's Speedy Dream": "https://www.amazon.com/Inspiring-Autism-Story-Speedy-Dream-ebook/dp/B0CX5H5L5T",
+  "Transportation Coloring Book": "https://www.amazon.com/dp/B0HDJB8VM6",
+  "Cute Boy Coloring Book": "https://www.amazon.com/dp/B0HDJBQY71",
+  "Dolphin Coloring Book": "https://www.amazon.com/dp/B0H6MMPTH3",
+  "Cute Vegetables": "https://www.amazon.com/dp/B0H6K8P279",
+  "Food Fun Coloring Book": "https://www.amazon.com/dp/B0H6JXXK8F",
+  "Farm Friends Coloring Book": "https://www.amazon.com/dp/B0H6JY4NKF",
+  "The Fire Breathing Dragon Coloring Book": "https://www.amazon.com/dp/B0H6JQGSJ1",
+  "Animal Adventure Coloring Book": "https://www.amazon.com/dp/B0H666VLTW",
+  "Dolphin Coloring Book for Kids": "https://www.amazon.com/dp/B0DNFFKBRJ",
+  "Curious Octopus": "https://www.amazon.com/dp/B0H5RN954H",
+  "Graceful Deer": "https://www.amazon.com/dp/B0DNFJKFXK",
+  "Cat Coloring Book for Kids": "https://www.amazon.com/dp/B0DNJ4LFKN",
+  "Kamala’s Journey: The Path to Change": "https://www.amazon.com/dp/B0DF6FJ3PC",
+  "Little Poodle Bravery": "https://www.amazon.com/dp/B0D799HGMT",
 };
 
 
 type AgeFilter = "all" | "4-8" | "8-12" | "12+";
+
+const kindleTitles = new Set(["Benny the Brave Little Bunny", "Jamie's Speedy Dream", "Oliver and the Wise Oak Tree", "Inspiring Legendary Baseball Stories"]);
 
 type BookAsset = {
   cover: string;
@@ -74,6 +90,7 @@ const bookAssets: Record<string, BookAsset> = {
   "Christmas Penguin": { cover: "books/covers/MOCKUP Cute Animals/Penguin coloring book Mockup.jpg" },
   "Cute Transport": { cover: "books/covers/Mockup Kids Activity Coloring/Transportation Coloring Book  Mockup.jpg" },
   "Cute Girl": { cover: "books/covers/Mockup Kids Activity Coloring/Girls Coloring boox  Mockup.jpg" },
+  "Cute Boy Coloring Book": { cover: "books/covers/Mockup Kids Activity Coloring/Boys Coloring Book  Mockup.jpg" },
   "Boys": { cover: "books/covers/Mockup Kids Activity Coloring/Boys Coloring Book  Mockup.jpg" },
   "Cute Vegetables": { cover: "books/covers/Mockup Kids Activity Coloring/Vegatable Coloring Book  Mockup.jpg" },
   "Christmas": { cover: "books/covers/Mockup Xmas Coloring Book/Xmas Coloring front & back Cover Mockup.jpg" },
@@ -108,11 +125,11 @@ const cozyBooks = [
 
 function CozySeries() {
   return (
-    <section id="cozy-series" aria-labelledby="cozy-heading" className="scroll-mt-28 py-16 md:py-24 px-4 sm:px-6 bg-[#f6edff] border-y border-purple/10">
-      <div className="max-w-7xl mx-auto">
+    <section id="cozy-series" aria-labelledby="cozy-heading" className="scroll-mt-20 py-16 md:py-14 px-4 sm:px-6 bg-[#f6edff] border-y border-purple/10">
+      <div className="max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block rounded-full bg-purple text-white px-5 py-2 text-xs font-black uppercase tracking-[0.2em]">TaleWhims · Cozy Series</span>
-          <h2 id="cozy-heading" className="mt-5 mb-4 text-4xl md:text-6xl text-navy leading-tight">Little pages, cozy moments</h2>
+          <h2 id="cozy-heading" className="mt-5 mb-4 text-3xl md:text-4xl text-navy leading-tight">Little pages, cozy moments</h2>
           <p className="text-lg md:text-xl font-bold text-navy/70">Original, easy-to-color picture books for creative screen-free time. Explore three illustrated paperbacks, each with its own delightful theme.</p>
           <div className="flex flex-wrap justify-center gap-2 mt-5 text-sm font-bold text-navy">
             <span className="bg-white rounded-full px-4 py-2">Ages 4–8</span>
@@ -205,14 +222,14 @@ export default function App() {
   return (
     <div className="flex flex-col min-h-screen bg-cream selection:bg-pink selection:text-white">
       {/* Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-royal text-white shadow-xl px-6 h-20 md:h-24 flex items-center border-b border-white/10">
-        <div className="max-w-7xl mx-auto w-full flex justify-between items-center">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-royal text-white shadow-xl px-4 sm:px-6 h-16 md:h-[72px] flex items-center border-b border-white/10">
+        <div className="max-w-6xl mx-auto w-full flex justify-between items-center">
           {/* Logo Section */}
           <div 
             className="flex items-center gap-4 cursor-pointer group"
             onClick={() => setCurrentPage("home")}
           >
-            <div className="h-14 w-14 md:h-16 md:w-16 rounded-full overflow-hidden border-2 border-gold/40 shadow-lg group-hover:scale-105 transition-transform">
+            <div className="h-10 w-10 md:h-12 md:w-12 rounded-full overflow-hidden border-2 border-gold/40 shadow-lg group-hover:scale-105 transition-transform">
               <img 
                 src="logo.png" 
                 alt="TaleWhims Logo" 
@@ -220,13 +237,13 @@ export default function App() {
                 referrerPolicy="no-referrer"
               />
             </div>
-            <span className="brand-wordmark hidden sm:block">
+            <span className="brand-wordmark" style={{ fontSize: "clamp(1.45rem, 3vw, 2.35rem)" }}>
               TaleWhims
             </span>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-10 items-center justify-center">
+          <div className="hidden md:flex gap-6 items-center justify-center">
             <button 
               onClick={() => setCurrentPage("home")}
               className={`text-sm font-black uppercase tracking-[0.2em] transition-colors ${currentPage === "home" ? "text-gold" : "text-white/60 hover:text-white"}`}
@@ -273,7 +290,7 @@ export default function App() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-0 top-20 bg-royal z-40 flex flex-col p-8 gap-6 md:hidden border-l border-white/10"
+              className="fixed inset-0 top-16 bg-royal z-40 flex flex-col p-8 gap-6 md:hidden border-l border-white/10"
             >
               <button 
                 onClick={() => togglePage("home")}
@@ -311,7 +328,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 pt-24">
+      <main className="flex-1 pt-16 md:pt-[72px]">
         <AnimatePresence mode="wait">
           {currentPage === "home" && <HomePage key="home" onPageChange={setCurrentPage} />}
           {currentPage === "books" && <BooksPage key="books" />}
@@ -323,8 +340,8 @@ export default function App() {
 
       {/* Footer */}
       <footer className="bg-pink text-white pt-16 pb-8 px-6">
-        <div className="max-w-7xl mx-auto text-center md:text-left">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+        <div className="max-w-6xl mx-auto text-center md:text-left">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             <div className="space-y-6">
               <div 
                 className="flex items-center justify-center md:justify-start gap-4 cursor-pointer group"
@@ -425,17 +442,17 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Brand Banner Hero */}
       <section className="relative overflow-hidden bg-royal pt-8">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div 
             initial={{ scale: 1.05, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
-            className="relative rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white/10"
+            className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10"
           >
             <img 
               src="banner.png" 
               alt="TaleWhims Banner" 
-              className="w-full h-auto object-cover min-h-[300px]"
+              className="w-full h-auto object-contain"
               referrerPolicy="no-referrer"
             />
             {/* Animated Overlay Elements */}
@@ -454,10 +471,10 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
       </section>
 
       {/* Hero Content Section */}
-      <section className="bg-cream pt-16 pb-24 md:pt-24 md:pb-40 px-6 relative overflow-hidden">
+      <section className="bg-cream pt-16 pb-24 md:pt-12 md:pb-16 px-6 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none bg-[radial-gradient(#002366_1px,transparent_1px)] bg-[size:40px_40px]" />
         
-        <div className="max-w-7xl mx-auto text-center relative z-10">
+        <div className="max-w-6xl mx-auto text-center relative z-10">
           <motion.div
             initial={{ y: 30, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
@@ -467,7 +484,7 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
             <span className="bg-gold/20 text-royal px-6 py-2 rounded-full text-sm font-black uppercase tracking-[0.3em]">
               Welcome to the Magic
             </span>
-            <h1 className="text-5xl md:text-[6rem] font-display text-royal mb-6 leading-[1] drop-shadow-sm">
+            <h1 className="text-3xl md:text-5xl font-display text-royal mb-6 leading-[1] drop-shadow-sm">
               Little Stories.<br className="hidden md:block" /> Big Wonders.
             </h1>
             <p className="text-slate-600 text-xl md:text-2xl font-bold max-w-2xl mx-auto leading-relaxed mb-12">
@@ -479,13 +496,13 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
                 href={YOUTUBE_CHANNEL_URL} 
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-pink text-white px-10 py-6 rounded-3xl font-display text-2xl flex items-center justify-center gap-4 shadow-xl hover:translate-y-[-4px] hover:shadow-pink/30 active:translate-y-0 transition-all group"
+                className="flex-1 bg-pink text-white px-10 py-3 rounded-3xl font-display text-2xl flex items-center justify-center gap-4 shadow-xl hover:translate-y-[-4px] hover:shadow-pink/30 active:translate-y-0 transition-all group"
               >
                 Watch Channel <Youtube size={32} className="group-hover:rotate-12 transition-transform" />
               </a>
               <button 
                 onClick={() => onPageChange("books")}
-                className="flex-1 bg-royal text-white px-10 py-6 rounded-3xl font-display text-2xl flex items-center justify-center gap-4 shadow-xl hover:translate-y-[-4px] hover:shadow-royal/30 active:translate-y-0 transition-all group"
+                className="flex-1 bg-royal text-white px-10 py-3 rounded-3xl font-display text-2xl flex items-center justify-center gap-4 shadow-xl hover:translate-y-[-4px] hover:shadow-royal/30 active:translate-y-0 transition-all group"
               >
                 Our Library <BookIcon size={32} className="group-hover:scale-110 transition-transform" />
               </button>
@@ -497,10 +514,10 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
       <CozySeries />
 
       {/* Series Grid */}
-      <section className="py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-6xl text-navy text-center mb-20">What's on Talewhims?</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      <section className="py-12 px-6 bg-cream">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl text-navy text-center mb-10">What's on Talewhims?</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <SeriesCard color="bg-yellow" icon="🎵" title="Classic Nursery Rhymes" desc="All the classic rhymes your little ones love, beautifully animated" href={playlistLinks.nurseryRhymes} />
             <SeriesCard color="bg-pink" icon="🎶" title="Original Songs" desc="Brand new original songs you won't find anywhere else" href={playlistLinks.originalSongs} />
             <SeriesCard color="bg-teal" icon="📚" title="Learn With Talewhims" desc="Colours, numbers, animals and more — learning through music" href={playlistLinks.learn} />
@@ -517,14 +534,14 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
       <FreebieFeature onPageChange={onPageChange} />
 
       {/* Featured Books Section */}
-      <section className="py-24 px-6 bg-white border-y border-navy/5">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-6xl text-navy mb-4">Stories You Can Hold 📚</h2>
+      <section className="py-12 px-6 bg-white border-y border-navy/5">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl text-navy mb-4">Stories You Can Hold 📚</h2>
             <p className="text-xl font-bold text-navy/50">Original illustrated books by Sadiqa Akhter — available on Amazon</p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-16 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-8 items-stretch">
             <FeaturedBook color="bg-coral" title="Benny the Brave Little Bunny" />
             <FeaturedBook color="bg-yellow" title="Jamie's Speedy Dream" />
             <FeaturedBook color="bg-teal" title="Oliver and the Wise Oak Tree" />
@@ -534,7 +551,7 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
           <div className="flex justify-center">
             <button 
               onClick={() => onPageChange("books")}
-              className="bg-navy text-white px-12 py-6 rounded-2xl font-display text-2xl flex items-center justify-center gap-3 hover:bg-pink transition-colors group shadow-xl"
+              className="bg-navy text-white px-7 py-3 rounded-2xl font-display text-2xl flex items-center justify-center gap-3 hover:bg-pink transition-colors group shadow-xl"
             >
               Shop All Books <ArrowRight className="group-hover:translate-x-2 transition-transform" size={24} />
             </button>
@@ -545,13 +562,13 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
       <ColoringPagesSlideshow />
 
       {/* Newsletter */}
-      <section className="bg-pink py-32 px-6 relative overflow-hidden">
+      <section className="bg-pink py-16 px-6 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-32 h-32 bg-white/5 rounded-full -translate-x-1/2 -translate-y-1/2" />
         <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/5 rounded-full translate-x-1/3 translate-y-1/3" />
         
         <div className="max-w-5xl mx-auto text-center space-y-12 relative z-10">
           <div className="text-white space-y-4">
-            <h2 className="text-4xl md:text-[4rem] leading-[1.1]">Get new stories every week! 🌟</h2>
+            <h2 className="text-3xl md:text-4xl leading-[1.1]">Get new stories every week! 🌟</h2>
             <p className="text-xl md:text-2xl font-bold opacity-80 max-w-2xl mx-auto">Subscribe and never miss a new song, story, or adventure from Talewhims.</p>
           </div>
           
@@ -559,10 +576,10 @@ function HomePage({ onPageChange }: { onPageChange: (page: Page) => void }) {
             <input 
               type="email" 
               placeholder="Enter your email" 
-              className="flex-1 px-8 py-6 rounded-2xl bg-white text-navy placeholder:text-navy/40 focus:outline-none border-4 border-transparent focus:border-yellow transition-all font-bold text-xl shadow-inner"
+              className="flex-1 px-8 py-3 rounded-2xl bg-white text-navy placeholder:text-navy/40 focus:outline-none border-4 border-transparent focus:border-yellow transition-all font-bold text-xl shadow-inner"
               required
             />
-            <button className="bg-yellow text-navy px-12 py-6 rounded-2xl font-display text-2xl hover:translate-y-[-6px] transition-all shadow-xl active:translate-y-0 active:shadow-md">
+            <button className="bg-yellow text-navy px-7 py-3 rounded-2xl font-display text-2xl hover:translate-y-[-6px] transition-all shadow-xl active:translate-y-0 active:shadow-md">
               Subscribe
             </button>
           </form>
@@ -589,12 +606,12 @@ function ColoringPagesSlideshow() {
   const slides = [...coloringPageImages, ...coloringPageImages];
 
   return (
-    <section className="py-24 md:py-32 bg-cream overflow-hidden border-y-8 border-white">
-      <div className="max-w-7xl mx-auto px-6 mb-14 text-center">
+    <section className="py-12 md:py-32 bg-cream overflow-hidden border-y-8 border-white">
+      <div className="max-w-6xl mx-auto px-6 mb-14 text-center">
         <span className="bg-pink/10 text-pink px-6 py-2 rounded-full text-sm font-black uppercase tracking-[0.25em]">
           Coloring Pages
         </span>
-        <h2 className="text-4xl md:text-6xl text-navy mt-6 mb-4">Cute pages for little artists</h2>
+        <h2 className="text-3xl md:text-4xl text-navy mt-6 mb-4">Cute pages for little artists</h2>
         <p className="text-lg md:text-2xl font-bold text-navy/50 max-w-3xl mx-auto">
           A soft moving gallery of TaleWhims coloring book pages, made for tiny hands and big imagination.
         </p>
@@ -631,11 +648,11 @@ function ColoringPagesSlideshow() {
 
 function FreebieFeature({ onPageChange }: { onPageChange: (page: Page) => void }) {
   return (
-    <section className="py-24 px-6 bg-white border-y border-navy/5 overflow-hidden">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+    <section className="py-12 px-6 bg-white border-y border-navy/5 overflow-hidden">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
         <div className="relative">
-          <div className="absolute -inset-6 bg-yellow/20 rounded-[3rem] rotate-2" />
-          <div className="relative bg-cream rounded-[3rem] p-4 shadow-2xl border-4 border-white">
+          <div className="absolute -inset-6 bg-yellow/20 rounded-2xl rotate-2" />
+          <div className="relative bg-cream rounded-2xl p-4 shadow-2xl border-4 border-white">
             <img
               src={EDDY_FREEBIE_URL}
               alt="Free I Am Amazing Eddy printable coloring page"
@@ -648,7 +665,7 @@ function FreebieFeature({ onPageChange }: { onPageChange: (page: Page) => void }
           <span className="inline-flex bg-pink/10 text-pink px-6 py-2 rounded-full text-sm font-black uppercase tracking-[0.25em]">
             Free Printable
           </span>
-          <h2 className="text-4xl md:text-6xl text-navy leading-tight">
+          <h2 className="text-3xl md:text-4xl text-navy leading-tight">
             Free Eddy the Elephant activity page
           </h2>
           <p className="text-xl md:text-2xl font-bold text-navy/60 leading-relaxed">
@@ -677,19 +694,19 @@ function FreebieFeature({ onPageChange }: { onPageChange: (page: Page) => void }
 
 function FreebiesPage() {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-24 px-6 max-w-7xl mx-auto">
-      <div className="text-center mb-20 max-w-4xl mx-auto space-y-6">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-12 px-6 max-w-6xl mx-auto">
+      <div className="text-center mb-10 max-w-4xl mx-auto space-y-6">
         <span className="inline-flex bg-yellow/30 text-royal px-6 py-2 rounded-full text-sm font-black uppercase tracking-[0.25em]">
           Free Kids Printables
         </span>
-        <h1 className="text-5xl md:text-[5rem] leading-tight">I Am Amazing Freebies</h1>
+        <h1 className="text-3xl md:text-4xl leading-tight">I Am Amazing Freebies</h1>
         <p className="text-xl md:text-3xl font-bold text-navy/50">
           Download confidence-building coloring pages and activities inspired by Eddy's story.
         </p>
       </div>
 
-      <section className="bg-white rounded-[3rem] p-6 md:p-12 shadow-2xl border border-navy/5">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="bg-white rounded-2xl p-6 md:p-12 shadow-2xl border border-navy/5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5">
             <div className="bg-cream rounded-[2.5rem] p-4 border-4 border-white shadow-xl">
               <img
@@ -704,7 +721,7 @@ function FreebiesPage() {
             <span className="inline-flex bg-pink/10 text-pink px-5 py-2 rounded-full text-xs font-black uppercase tracking-[0.25em]">
               Eddy the Elephant
             </span>
-            <h2 className="text-4xl md:text-6xl text-navy leading-tight">
+            <h2 className="text-3xl md:text-4xl text-navy leading-tight">
               Free I Am Amazing printable pack
             </h2>
             <p className="text-xl md:text-2xl font-bold text-navy/60 leading-relaxed">
@@ -772,9 +789,9 @@ function FreebiesPage() {
 
 function SeriesCard({ color, icon, title, desc, href = YOUTUBE_CHANNEL_URL, cta = "Watch Now" }: { color: string, icon: string, title: string, desc: string, href?: string, cta?: string }) {
   return (
-    <div className={`p-10 rounded-[3rem] ${color} group card-transition flex flex-col justify-between h-full border-b-8 border-navy/10`}>
+    <div className={`p-6 rounded-2xl ${color} group card-transition flex flex-col justify-between h-full border-b-8 border-navy/10`}>
       <div className="space-y-6">
-        <div className="text-6xl mb-8 transform group-hover:scale-110 transition-transform origin-left">{icon}</div>
+        <div className="text-4xl mb-8 transform group-hover:scale-110 transition-transform origin-left">{icon}</div>
         <h3 className="text-3xl md:text-4xl text-navy leading-tight">{title}</h3>
         <p className="text-navy/60 font-bold leading-relaxed text-lg">{desc}</p>
       </div>
@@ -817,17 +834,17 @@ function WatchPage() {
   ];
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-24 px-6 max-w-7xl mx-auto">
-      <div className="text-center mb-32 max-w-4xl mx-auto space-y-6">
-        <h1 className="text-5xl md:text-[5rem] mb-6 leading-tight">Watch Talewhims 🎬</h1>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-12 px-6 max-w-6xl mx-auto">
+      <div className="text-center mb-12 max-w-4xl mx-auto space-y-6">
+        <h1 className="text-3xl md:text-4xl mb-6 leading-tight">Watch Talewhims 🎬</h1>
         <p className="text-xl md:text-3xl font-bold text-navy/50 max-w-2xl mx-auto">Find your favourite series and start watching — new videos every week!</p>
       </div>
 
       <div className="space-y-48">
         {series.map((item, i) => (
           <section key={i} className="group">
-            <div className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
-              <div className={`aspect-video rounded-[4rem] group-hover:scale-[1.02] transition-transform duration-500 shadow-2xl relative overflow-hidden bg-gradient-to-br from-navy/5 to-navy/10 flex items-center justify-center ${i % 2 !== 0 ? 'lg:order-2' : ''}`}>
+            <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 items-center ${i % 2 !== 0 ? 'lg:flex-row-reverse' : ''}`}>
+              <div className={`aspect-video rounded-3xl group-hover:scale-[1.02] transition-transform duration-500 shadow-2xl relative overflow-hidden bg-gradient-to-br from-navy/5 to-navy/10 flex items-center justify-center ${i % 2 !== 0 ? 'lg:order-2' : ''}`}>
                 <div className="absolute inset-0 bg-navy/5 mix-blend-overlay" />
                 <iframe
                   src={item.embed}
@@ -838,13 +855,13 @@ function WatchPage() {
                 />
               </div>
               <div className={`space-y-8 ${i % 2 !== 0 ? 'lg:order-1' : ''}`}>
-                <h2 className="text-4xl md:text-6xl text-navy">{item.title}</h2>
+                <h2 className="text-3xl md:text-4xl text-navy">{item.title}</h2>
                 <p className="text-xl md:text-2xl font-bold text-navy/70 leading-relaxed italic border-l-8 border-yellow pl-10 py-4">"{item.desc}"</p>
                 <a 
                   href={item.href} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="inline-flex bg-pink text-white px-12 py-6 rounded-3xl font-display text-2xl gap-4 items-center hover:scale-105 transition-transform shadow-xl hover:shadow-pink/20"
+                  className="inline-flex bg-pink text-white px-7 py-3 rounded-3xl font-display text-2xl gap-4 items-center hover:scale-105 transition-transform shadow-xl hover:shadow-pink/20"
                 >
                   Watch Full Playlist <Youtube size={32} />
                 </a>
@@ -865,11 +882,11 @@ function BooksPage() {
 
   const coloringBooks = [
     { category: "Forest Friends", color: "bg-teal", books: ["Busy Squirrel", "Graceful Deer", "Laughing Raccoon", "Quiet Hedgehog", "The Sly Fox", "Tiny Mouse", "Wise Owl"] },
-    { category: "Ocean Wonders", color: "bg-pink", books: ["Curious Octopus", "Dolphin", "Gliding Turtle", "Jellyfish Ballet", "Smiling Shark", "Starfish Parade"] },
-    { category: "Fantasy Creatures", color: "bg-purple", books: ["The Fire-Breathing Dragon", "The Mystical Unicorn"] },
-    { category: "Kawaii & Cute", color: "bg-yellow", books: ["Kawaii Farm Friends", "Kawaii Animal Adventures", "Cute Pizza", "Cupcakes"] },
-    { category: "Cute Animals", color: "bg-coral", books: ["Cute Dog", "Cute Cat", "Penguin", "Christmas Penguin"] },
-    { category: "Kids Activity", color: "bg-teal", books: ["Cute Transport", "Cute Girl", "Boys", "Cute Vegetables", "Under the Sea"] },
+    { category: "Ocean Wonders", color: "bg-pink", books: ["Curious Octopus", "Dolphin Coloring Book", "Dolphin Coloring Book for Kids", "Starfish Coloring Book", "Gliding Turtle", "Jellyfish Ballet", "Smiling Shark", "Starfish Parade"] },
+    { category: "Fantasy Creatures", color: "bg-purple", books: ["The Fire-Breathing Dragon", "The Fire Breathing Dragon Coloring Book", "The Mystical Unicorn"] },
+    { category: "Kawaii & Cute", color: "bg-yellow", books: ["Farm Friends Coloring Book", "Animal Adventure Coloring Book", "Food Fun Coloring Book", "Kawaii Farm Friends", "Kawaii Animal Adventures", "Cute Pizza", "Cupcakes"] },
+    { category: "Cute Animals", color: "bg-coral", books: ["Cute Dog", "Cat Coloring Book for Kids", "Cute Cat", "Penguin", "Christmas Penguin"] },
+    { category: "Kids Activity", color: "bg-teal", books: ["Transportation Coloring Book", "Cute Transport", "Cute Girl", "Cute Boy Coloring Book", "Cute Vegetables", "Boys", "Under the Sea"] },
     { category: "Christmas", color: "bg-pink", books: ["Christmas", "XMAS Bunny"] },
     { category: "Mosaic Coloring Books", color: "bg-purple", books: ["Butterfly Mosaic Coloring Book"] }
   ];
@@ -877,11 +894,13 @@ function BooksPage() {
   const storyBooks = [
     { category: "Sports & Inspiration", color: "bg-navy text-white", books: ["The Underdog's Triumph", "Spot's Big Game", "Inspiring Legendary Baseball Stories", "Oliver and the Wise Oak Tree"] },
     { category: "Adventure & Space", color: "bg-purple text-white", books: ["Ella's Big Dream"] },
-    { category: "Moral Stories", color: "bg-yellow", books: ["Benny the Brave Little Bunny", "Jamie's Speedy Dream"] }
+    { category: "Leadership & Inspiration", color: "bg-teal", books: ["Kamala’s Journey: The Path to Change"] },
+    { category: "Moral Stories", color: "bg-yellow", books: ["Benny the Brave Little Bunny", "Jamie's Speedy Dream", "Little Poodle Bravery"] }
   ];
 
   const [activeTab, setActiveTab] = useState<"coloring" | "activity" | "story">("coloring");
   const [ageFilter, setAgeFilter] = useState<AgeFilter>("all");
+  const [showUpcoming, setShowUpcoming] = useState(false);
 
   const ageFilters: { id: AgeFilter; label: string }[] = [
     { id: "all", label: "All Ages" },
@@ -900,7 +919,7 @@ function BooksPage() {
   const activeSections = (activeTab === "coloring" ? coloringBooks : activeTab === "activity" ? activityBooks : storyBooks)
     .map((section) => ({
       ...section,
-      books: section.books.filter((book) => ageFilter === "all" || getBookAgeGroup(book, activeTab) === ageFilter),
+      books: section.books.filter((book) => (ageFilter === "all" || getBookAgeGroup(book, activeTab) === ageFilter) && (showUpcoming ? !amazonBookLinks[book] : Boolean(amazonBookLinks[book]))),
     }))
     .filter((section) => section.books.length > 0);
 
@@ -915,12 +934,12 @@ function BooksPage() {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-24 px-6 max-w-7xl mx-auto">
-      <div className="text-center mb-32 space-y-8 max-w-4xl mx-auto">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-12 px-6 max-w-6xl mx-auto">
+      <div className="text-center mb-12 space-y-8 max-w-4xl mx-auto">
         <motion.h1 
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="text-5xl md:text-[5rem] mb-6"
+          className="text-3xl md:text-4xl mb-6"
         >
           Stories You Can Hold 📚
         </motion.h1>
@@ -928,28 +947,33 @@ function BooksPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex justify-center flex-wrap gap-4 mb-24">
+      <div className="flex justify-center flex-wrap gap-4 mb-10">
         <button 
           onClick={() => setActiveTab("coloring")}
-          className={`px-12 py-6 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "coloring" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
+          className={`px-7 py-3 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "coloring" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
         >
           Coloring Books
         </button>
         <button 
           onClick={() => setActiveTab("activity")}
-          className={`px-12 py-6 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "activity" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
+          className={`px-7 py-3 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "activity" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
         >
           Activity Books
         </button>
         <button 
           onClick={() => setActiveTab("story")}
-          className={`px-12 py-6 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "story" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
+          className={`px-7 py-3 rounded-[2rem] font-display text-2xl transition-all shadow-md ${activeTab === "story" ? "bg-pink text-white scale-105 shadow-xl" : "bg-white text-navy opacity-50 hover:opacity-100"}`}
         >
           Storybooks
         </button>
       </div>
 
-      {activeTab === "coloring" && (ageFilter === "all" || ageFilter === "4-8") && <div className="mb-20 rounded-3xl overflow-hidden"><CozySeries /></div>}
+      <div className="flex items-center justify-center flex-wrap gap-3 mb-10" aria-label="Book availability">
+        <button onClick={() => setShowUpcoming(false)} aria-pressed={!showUpcoming} className={`rounded-full px-5 py-2 font-bold border ${!showUpcoming ? "bg-navy text-white" : "bg-white text-navy border-navy/20"}`}>On Amazon</button>
+        <button onClick={() => setShowUpcoming(true)} aria-pressed={showUpcoming} className={`rounded-full px-5 py-2 font-bold border ${showUpcoming ? "bg-navy text-white" : "bg-white text-navy border-navy/20"}`}>Coming soon</button>
+      </div>
+      {activeTab === "coloring" && !showUpcoming && (ageFilter === "all" || ageFilter === "4-8") && <div className="mb-12 rounded-3xl overflow-hidden"><CozySeries /></div>}
+      {activeSections.length === 0 && <p className="text-center text-navy/70 py-4">{showUpcoming ? "More books are being prepared. Please check back soon." : "These books are coming soon. Explore our other collections in the meantime."}</p>}
 
       <AnimatePresence mode="wait">
         <motion.div 
@@ -958,21 +982,22 @@ function BooksPage() {
           initial="hidden"
           animate="visible"
           exit={{ opacity: 0, y: -20 }}
-          className="space-y-40"
+          className="space-y-16"
         >
           {activeSections.map((section, idx) => (
-            <div key={idx} className="space-y-16">
-              <h2 className="text-4xl md:text-6xl text-navy inline-flex items-center gap-6">
+            <div key={idx} className="space-y-8">
+              <h2 className="text-3xl md:text-4xl text-navy inline-flex items-center gap-6">
                 <span className="w-4 h-16 bg-pink rounded-full block" />
                 {section.category}
               </h2>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
                 {section.books.map((book, bIdx) => (
                   <BookCard 
                     key={bIdx} 
                     book={book} 
                     type={activeTab} 
-                    colorClass={section.color} 
+                    colorClass={section.color}
+                    featured
                   />
                 ))}
               </div>
@@ -981,10 +1006,10 @@ function BooksPage() {
         </motion.div>
       </AnimatePresence>
  
-      <div className="mt-48 pt-32 border-t-8 border-navy/5 flex justify-center text-center">
+      <div className="mt-16 pt-12 border-t-8 border-navy/5 flex justify-center text-center">
         <div className="space-y-10 max-w-2xl">
-          <h2 className="text-4xl md:text-5xl">Love our library?</h2>
-          <a href={AMAZON_AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="inline-block bg-amazon text-white px-16 py-8 rounded-[2rem] font-display text-3xl shadow-2xl hover:-rotate-2 hover:scale-105 active:scale-95 transition-all">
+          <h2 className="text-3xl md:text-4xl">Love our library?</h2>
+          <a href={AMAZON_AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="inline-block bg-amazon text-white px-8 py-4 rounded-[2rem] font-display text-3xl shadow-2xl hover:-rotate-2 hover:scale-105 active:scale-95 transition-all">
             Shop All Books on Amazon →
           </a>
         </div>
@@ -1038,10 +1063,10 @@ function BookCard({ book, type, colorClass, featured = false }: { book: string; 
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="bg-yellow/35 text-navy px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest">
-                {asset?.ages || "Ages 4-8"}
+                {asset?.ages || (kindleTitles.has(book) || type === "story" ? "Storybook" : type === "activity" ? "Activity Book" : "Coloring Book")}
               </span>
               <span className={`px-4 py-2 rounded-full text-[11px] font-black uppercase tracking-widest ${isPublished ? "bg-amazon/15 text-amazon" : "bg-pink/10 text-pink"}`}>
-                {isPublished ? "Available" : "Coming Soon"}
+                {isPublished ? (kindleTitles.has(book) ? "Kindle on Amazon" : "On Amazon") : "Coming Soon"}
               </span>
             </div>
             <h3 className={`font-display text-navy leading-tight break-words ${featured ? "text-2xl" : "text-3xl md:text-4xl"}`}>
@@ -1075,13 +1100,14 @@ function BookCard({ book, type, colorClass, featured = false }: { book: string; 
                 rel="noopener noreferrer"
                 className={`inline-flex w-full ${featured ? "px-3 text-lg" : "md:w-auto px-8 text-xl"} bg-amazon hover:bg-[#e68a00] text-white py-4 rounded-2xl font-display text-center transition-all shadow-lg active:scale-95 items-center justify-center gap-2`}
               >
-                Buy on Amazon <ShoppingCart size={22} />
+                View on Amazon <ShoppingCart size={20} />
               </a>
             ) : (
               <div className={`inline-flex w-full ${featured ? "px-3 text-lg" : "md:w-auto px-8 text-xl"} bg-navy/10 text-navy/45 py-4 rounded-2xl font-display text-center shadow-inner items-center justify-center gap-3`}>
                 Coming Soon
               </div>
             )}
+            {book === "Kamala’s Journey: The Path to Change" && <a className="block text-center text-sm font-bold text-navy underline mt-2" href="https://www.amazon.com/dp/B0DKFVFFVN" target="_blank" rel="noopener noreferrer">Kindle edition</a>}
           </div>
         </div>
       </div>
@@ -1094,11 +1120,11 @@ function AboutPage() {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Brand Hero */}
-      <section className="pt-32 pb-48 px-6 max-w-7xl mx-auto text-center relative">
+      <section className="pt-12 pb-16 px-6 max-w-6xl mx-auto text-center relative">
         <motion.h1 
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="text-6xl md:text-[7rem] mb-12 leading-none"
+          className="text-4xl md:text-5xl mb-12 leading-none"
         >
           Meet the Maker <br className="hidden md:block" /> of Wonder ✨
         </motion.h1>
@@ -1107,10 +1133,10 @@ function AboutPage() {
 
       {/* Main Sections */}
       <section className="pb-40 px-6">
-        <div className="max-w-7xl mx-auto space-y-40">
+        <div className="max-w-6xl mx-auto space-y-16">
           
           {/* Black Section with Rainbow Glowing Grid */}
-          <div className="relative bg-black rounded-[4rem] p-12 md:p-32 overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+          <div className="relative bg-black rounded-3xl p-6 md:p-12 overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
             {/* Slim Rainbow Glowing Grid */}
             <div className="absolute inset-0 z-0 opacity-40">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff10_1px,transparent_1px),linear-gradient(to_bottom,#ffffff10_1px,transparent_1px)] bg-[size:30px_30px]" />
@@ -1131,7 +1157,7 @@ function AboutPage() {
 
             <div className="relative z-10 space-y-8 text-center">
               <span className="text-gold font-black uppercase tracking-[0.4em] text-sm block">Established Curiosity</span>
-              <h2 className="text-5xl md:text-8xl leading-tight tracking-tighter text-white">
+              <h2 className="text-3xl md:text-8xl leading-tight tracking-tighter text-white">
                 Crafting magic <br/>since day one
               </h2>
               <p className="text-xl md:text-2xl text-white/70 max-w-3xl mx-auto leading-relaxed">
@@ -1144,10 +1170,10 @@ function AboutPage() {
           </div>
 
           {/* Brand Info Card */}
-          <div className="bg-white rounded-[4rem] p-12 md:p-32 border-b-[16px] border-pink/5 relative overflow-hidden shadow-2xl">
-            <div className="absolute top-0 right-0 p-12 text-pink/5"><Sparkles size={240} /></div>
+          <div className="bg-white rounded-3xl p-6 md:p-12 border-b-[16px] border-pink/5 relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 right-0 p-6 text-pink/5"><Sparkles size={240} /></div>
             <div className="relative z-10 space-y-12">
-              <h2 className="text-4xl md:text-7xl text-navy">About Talewhims</h2>
+              <h2 className="text-3xl md:text-7xl text-navy">About Talewhims</h2>
               <p className="text-2xl md:text-4xl text-navy/70 leading-relaxed font-bold">
                 Talewhims is a children's educational entertainment brand creating original nursery rhymes, singalong songs, moral character stories, bilingual learning content, and animated storybooks for kids aged 2–10. Every video and book is designed to spark curiosity, build good values, and make learning feel like the greatest adventure of all.
               </p>
@@ -1155,13 +1181,13 @@ function AboutPage() {
           </div>
 
           {/* Team Members List */}
-          <div className="space-y-40">
+          <div className="space-y-16">
             {/* Sadiqa Akhter */}
-            <div className="max-w-4xl mx-auto text-center space-y-8 bg-white p-12 md:p-20 rounded-[3rem] shadow-xl border border-navy/5 relative overflow-hidden">
+            <div className="max-w-4xl mx-auto text-center space-y-8 bg-white p-6 md:p-20 rounded-2xl shadow-xl border border-navy/5 relative overflow-hidden">
                <div className="absolute top-0 right-0 w-32 h-32 bg-yellow/5 rounded-full blur-3xl" />
                <div className="space-y-4">
                   <span className="text-pink font-black uppercase tracking-[.4em] text-sm md:text-base block">Founder & Lead Artist</span>
-                  <h2 className="text-5xl md:text-7xl leading-none underline decoration-yellow decoration-8 underline-offset-12">Sadiqa Akhter</h2>
+                  <h2 className="text-3xl md:text-7xl leading-none underline decoration-yellow decoration-8 underline-offset-12">Sadiqa Akhter</h2>
                </div>
                <p className="text-xl md:text-3xl text-navy/70 leading-relaxed font-bold">
                   Sadiqa Akhter is a professional illustrator, Google Certified Educator, and STEM educator with over 11 years of experience. She has published over 500 books on Amazon KDP and is the founder of Mellow Learners Ltd — dedicated to making learning joyful and imaginative for children everywhere.
@@ -1174,11 +1200,11 @@ function AboutPage() {
             </div>
 
             {/* Samad Ullah Khan */}
-            <div className="max-w-4xl mx-auto text-center space-y-8 bg-white p-12 md:p-20 rounded-[3rem] shadow-xl border border-navy/5 relative overflow-hidden">
+            <div className="max-w-4xl mx-auto text-center space-y-8 bg-white p-6 md:p-20 rounded-2xl shadow-xl border border-navy/5 relative overflow-hidden">
                <div className="absolute top-0 left-0 w-32 h-32 bg-teal/5 rounded-full blur-3xl" />
                <div className="space-y-4">
                   <span className="text-teal font-black uppercase tracking-[.4em] text-sm md:text-base block">Creative Director</span>
-                  <h2 className="text-5xl md:text-7xl leading-none underline decoration-teal decoration-8 underline-offset-12">Samad Ullah Khan</h2>
+                  <h2 className="text-3xl md:text-7xl leading-none underline decoration-teal decoration-8 underline-offset-12">Samad Ullah Khan</h2>
                </div>
                <p className="text-xl md:text-3xl text-navy/70 leading-relaxed font-bold">
                   The visionary Creative Director behind our magical storybooks. Samad crafts the narratives that lead children through epic quests and gentle lessons, ensuring every Talewhims story is a treasure worth holding.
@@ -1191,11 +1217,11 @@ function AboutPage() {
             </div>
 
             {/* Saima Shumail */}
-            <div className="max-w-4xl mx-auto text-center space-y-8 bg-white p-12 md:p-20 rounded-[3rem] shadow-xl border border-navy/5 relative overflow-hidden">
+            <div className="max-w-4xl mx-auto text-center space-y-8 bg-white p-6 md:p-20 rounded-2xl shadow-xl border border-navy/5 relative overflow-hidden">
                <div className="absolute bottom-0 right-0 w-32 h-32 bg-purple/5 rounded-full blur-3xl" />
                <div className="space-y-4">
                   <span className="text-purple font-black uppercase tracking-[.4em] text-sm md:text-base block">Mandala Artist</span>
-                  <h2 className="text-5xl md:text-7xl leading-none underline decoration-purple decoration-8 underline-offset-12">Saima Shumail</h2>
+                  <h2 className="text-3xl md:text-7xl leading-none underline decoration-purple decoration-8 underline-offset-12">Saima Shumail</h2>
                </div>
                <p className="text-xl md:text-3xl text-navy/70 leading-relaxed font-bold">
                   An expert Mandala Artist who brings peace and focus to our coloring books. Saima's intricate designs offer a meditative creative outlet, helping children explore patterns and mindfulness.
@@ -1208,11 +1234,11 @@ function AboutPage() {
             </div>
 
             {/* Bilal Ansari */}
-            <div className="max-w-4xl mx-auto text-center space-y-8 bg-white p-12 md:p-20 rounded-[3rem] shadow-xl border border-navy/5 relative overflow-hidden">
+            <div className="max-w-4xl mx-auto text-center space-y-8 bg-white p-6 md:p-20 rounded-2xl shadow-xl border border-navy/5 relative overflow-hidden">
                <div className="absolute bottom-0 left-0 w-32 h-32 bg-royal/5 rounded-full blur-3xl" />
                <div className="space-y-4">
                   <span className="text-royal font-black uppercase tracking-[.4em] text-sm md:text-base block">Team Manager</span>
-                  <h2 className="text-5xl md:text-7xl leading-none underline decoration-royal decoration-8 underline-offset-12">Bilal Ansari</h2>
+                  <h2 className="text-3xl md:text-7xl leading-none underline decoration-royal decoration-8 underline-offset-12">Bilal Ansari</h2>
                </div>
                <p className="text-xl md:text-3xl text-navy/70 leading-relaxed font-bold">
                   As our Team Manager, Bilal orchestrates the synergy between our various artistic and technical teams. He ensures that every project, from the smallest sketch to the grandest animation, is executed with precision and aligned with the Talewhims vision.
@@ -1226,18 +1252,18 @@ function AboutPage() {
           </div>
 
           {/* Mellow Learners Card */}
-          <div className="bg-navy text-white rounded-[4rem] p-12 md:p-32 space-y-12 shadow-2xl relative overflow-hidden">
+          <div className="bg-navy text-white rounded-3xl p-6 md:p-12 space-y-12 shadow-2xl relative overflow-hidden">
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full -translate-x-1/2 translate-y-1/2" />
             <div className="relative z-10 space-y-12">
-              <h2 className="text-4xl md:text-7xl text-yellow">About Mellow Learners</h2>
+              <h2 className="text-3xl md:text-7xl text-yellow">About Mellow Learners</h2>
               <p className="text-2xl md:text-4xl opacity-80 leading-relaxed font-bold">
                 Talewhims is part of Mellow Learners Ltd — an international EdTech venture building joyful learning experiences for children worldwide through storytelling, illustration, and technology.
               </p>
               <div className="pt-10 flex flex-wrap gap-8 text-center sm:text-left">
-                <a href="https://www.youtube.com/@talewhims" target="_blank" className="bg-pink text-white px-12 py-6 rounded-[2rem] font-display text-2xl transition-all hover:scale-105 hover:bg-white hover:text-pink shadow-xl">
+                <a href="https://www.youtube.com/@talewhims" target="_blank" className="bg-pink text-white px-7 py-3 rounded-[2rem] font-display text-2xl transition-all hover:scale-105 hover:bg-white hover:text-pink shadow-xl">
                   Watch on YouTube
                 </a>
-                <a href="https://www.amazon.com/author/talewhims" target="_blank" className="bg-amazon text-white px-12 py-6 rounded-[2rem] font-display text-2xl transition-all hover:scale-105 shadow-xl">
+                <a href="https://www.amazon.com/author/talewhims" target="_blank" className="bg-amazon text-white px-7 py-3 rounded-[2rem] font-display text-2xl transition-all hover:scale-105 shadow-xl">
                   Our Books on Amazon
                 </a>
               </div>
@@ -1252,24 +1278,24 @@ function AboutPage() {
 // --- CONTACT PAGE Component ---
 function ContactPage() {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-24 px-6 max-w-7xl mx-auto">
-      <div className="text-center mb-32 max-w-4xl mx-auto space-y-6">
-        <h1 className="text-5xl md:text-[6rem] mb-6 font-display leading-[1]">Say Hello! 👋</h1>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="py-12 px-6 max-w-6xl mx-auto">
+      <div className="text-center mb-12 max-w-4xl mx-auto space-y-6">
+        <h1 className="text-3xl md:text-5xl mb-6 font-display leading-[1]">Say Hello! 👋</h1>
         <p className="text-xl md:text-3xl font-bold text-navy/50">For collaborations, sponsorships, licensing, or just to say hi — we'd love to hear from you.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-24 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Contact Form */}
-        <div className="lg:col-span-12 xl:col-span-7 bg-white rounded-[4rem] p-10 md:p-24 border-2 border-navy/5 shadow-2xl relative">
+        <div className="lg:col-span-12 xl:col-span-7 bg-white rounded-3xl p-6 md:p-24 border-2 border-navy/5 shadow-2xl relative">
           <form className="space-y-12 relative z-10" action="mailto:hello@talewhims.com" method="POST" encType="text/plain">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <FormGroup label="Magical Name" placeholder="Your name" type="text" id="name" required />
               <FormGroup label="Email Address" placeholder="hello@adventure.com" type="email" id="email" required />
             </div>
             
             <div className="space-y-4">
               <label className="text-xs font-black uppercase tracking-[.3em] px-4 opacity-40">Subject</label>
-              <select className="w-full px-8 py-6 rounded-[2rem] bg-cream border-4 border-transparent focus:border-pink transition-all outline-none font-bold text-lg appearance-none cursor-pointer shadow-inner">
+              <select className="w-full px-8 py-3 rounded-[2rem] bg-cream border-4 border-transparent focus:border-pink transition-all outline-none font-bold text-lg appearance-none cursor-pointer shadow-inner">
                 <option>General Enquiry</option>
                 <option>Sponsorship & Collaboration</option>
                 <option>Book Licensing</option>
@@ -1279,21 +1305,21 @@ function ContactPage() {
 
             <div className="space-y-4">
               <label className="text-xs font-black uppercase tracking-[.3em] px-4 opacity-40">Your Message</label>
-              <textarea rows={6} placeholder="What magic can we build together?" className="w-full px-8 py-6 rounded-[3rem] bg-cream border-4 border-transparent focus:border-pink transition-all outline-none font-bold text-lg resize-none shadow-inner" required />
+              <textarea rows={6} placeholder="What magic can we build together?" className="w-full px-8 py-3 rounded-2xl bg-cream border-4 border-transparent focus:border-pink transition-all outline-none font-bold text-lg resize-none shadow-inner" required />
             </div>
 
-            <button type="submit" className="w-full bg-pink text-white py-8 rounded-[2.5rem] font-display text-4xl shadow-xl hover:translate-y-[-8px] transition-all hover:bg-navy active:translate-y-0 active:shadow-md">
+            <button type="submit" className="w-full bg-pink text-white py-4 rounded-[2.5rem] font-display text-3xl shadow-xl hover:translate-y-[-8px] transition-all hover:bg-navy active:translate-y-0 active:shadow-md">
               Send Message! ✨
             </button>
           </form>
         </div>
 
         {/* Info Column */}
-        <div className="lg:col-span-12 xl:col-span-5 space-y-16">
+        <div className="lg:col-span-12 xl:col-span-5 space-y-8">
           <div className="bg-yellow rounded-[3.5rem] p-16 text-navy shadow-xl relative overflow-hidden group border-b-[12px] border-black/10">
-            <div className="absolute top-0 right-0 p-12 text-black/5"><Mail size={160} /></div>
+            <div className="absolute top-0 right-0 p-6 text-black/5"><Mail size={160} /></div>
             <div className="relative z-10 space-y-6">
-              <h2 className="text-4xl md:text-5xl mb-4">Direct Mail</h2>
+              <h2 className="text-3xl md:text-4xl mb-4">Direct Mail</h2>
               <p className="text-xl md:text-2xl font-bold opacity-70 leading-relaxed mb-10">Prefer a direct line to the studio?</p>
               <a href="mailto:hello@talewhims.com" className="text-2xl md:text-3xl font-black block border-b-4 border-navy w-fit hover:translate-x-3 transition-transform">
                 hello@talewhims.com
@@ -1310,7 +1336,7 @@ function ContactPage() {
             </div>
           </div>
           
-          <div className="p-10 bg-white rounded-[3rem] border-2 border-navy/5 flex items-center justify-between group cursor-pointer hover:border-pink transition-colors">
+          <div className="p-6 bg-white rounded-2xl border-2 border-navy/5 flex items-center justify-between group cursor-pointer hover:border-pink transition-colors">
             <div className="flex items-center gap-6">
               <div className="w-16 h-16 rounded-full bg-pink/10 flex items-center justify-center text-pink group-hover:scale-110 transition-transform"><Instagram /></div>
               <span className="text-2xl font-display text-navy">Follow us</span>
@@ -1331,7 +1357,7 @@ function FormGroup({ label, placeholder, type, id, required }: { label: string, 
         id={id}
         type={type} 
         placeholder={placeholder} 
-        className="w-full px-8 py-6 rounded-[2rem] bg-cream border-4 border-transparent focus:border-pink transition-all outline-none font-bold text-lg shadow-inner" 
+        className="w-full px-8 py-3 rounded-[2rem] bg-cream border-4 border-transparent focus:border-pink transition-all outline-none font-bold text-lg shadow-inner" 
         required={required} 
       />
     </div>
