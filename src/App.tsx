@@ -65,6 +65,10 @@ type BookAsset = {
 };
 
 const bookAssets: Record<string, BookAsset> = {
+  "Simple Happy Things": { cover: "books/upcoming-covers/simple-happy-things.webp" },
+  "Retro Happy Things": { cover: "books/upcoming-covers/retro-happy-things.webp" },
+  "Trendy Happy Fits": { cover: "books/upcoming-covers/trendy-happy-fits.webp" },
+  "Lovely Self-Care Things": { cover: "books/upcoming-covers/lovely-self-care-things.webp" },
   "Little STEM Missions Activity Book": { cover: "books/upcoming-covers/little-stem-missions.webp", ages: "Ages 5–8" },
   "Chicken & Banana Coloring Book": { cover: "books/upcoming-covers/chicken-banana.webp" },
   "Kamala’s Journey: The Path to Change": { cover: "books/story-covers/kamala-journey.webp" },
@@ -896,6 +900,7 @@ function BooksPage() {
   ];
 
   const coloringBooks = [
+    { category: "Bold Joys Series", color: "bg-purple", books: ["Simple Happy Things", "Retro Happy Things", "Trendy Happy Fits", "Lovely Self-Care Things"] },
     { category: "Chicken & Banana Series", color: "bg-yellow", books: ["Chicken & Banana Coloring Book"] },
     { category: "Forest Friends", color: "bg-teal", books: ["Busy Squirrel", "Graceful Deer", "Laughing Raccoon", "Quiet Hedgehog", "The Sly Fox", "Tiny Mouse", "Wise Owl"] },
     { category: "Ocean Wonders", color: "bg-pink", books: ["Curious Octopus", "Dolphin Coloring Book", "Starfish Coloring Book", "Gliding Turtle", "Jellyfish Ballet", "Smiling Shark", "Starfish Parade"] },
