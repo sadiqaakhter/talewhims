@@ -139,7 +139,7 @@ const cozyBooks = [
     cover: "/cozy/pet-pals-cover.jpg",
     description: "Little animal lovers can color playful pets, cuddly companions and happy everyday moments with their furry friends.",
     amazon: "https://www.amazon.com/dp/B0H71MM1NL",
-    previews: [],
+    previews: ["/cozy/pet-pals-preview.webp"],
   },
 ];
 
@@ -151,6 +151,7 @@ function CozySeries() {
           <span className="inline-block rounded-full bg-purple text-white px-5 py-2 text-xs font-black uppercase tracking-[0.2em]">TaleWhims · Cozy Series</span>
           <h2 id="cozy-heading" className="mt-5 mb-4 text-2xl md:text-3xl text-navy leading-tight">Little pages, cozy moments</h2>
           <p className="text-sm md:text-base font-bold text-navy/70">Original, easy-to-color picture books for creative screen-free time. Explore three illustrated paperbacks, each with its own delightful theme.</p>
+          <a href="/freebies/cozy-sample-pack.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 mt-4 px-4 py-2.5 rounded-xl bg-purple text-white text-sm font-bold hover:bg-purple/90 focus-visible:outline-4 focus-visible:outline-purple">Try 3 free coloring pages (PDF) <ExternalLink size={16} /></a>
           <div className="flex flex-wrap justify-center gap-2 mt-5 text-sm font-bold text-navy">
             <span className="bg-white rounded-full px-4 py-2">Ages 4–8</span>
             <span className="bg-white rounded-full px-4 py-2">Bold, friendly designs</span>
