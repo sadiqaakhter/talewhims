@@ -18,6 +18,7 @@ const eddyPreviewImages = [
 ];
 
 const amazonBookLinks: Record<string, string> = {
+  "Chicken & Banana Coloring Book": "https://www.amazon.com/dp/B0HY78HH5Y",
   "Busy Squirrel": "https://www.amazon.com/Busy-Squirrels-Adventure-Educational-Coloring/dp/B0DNJ5CW5K",
   "The Fire-Breathing Dragon": "https://www.amazon.com/Fire-Breathing-Dragon-Coloring-Book-Creatures/dp/B0DFMSLCJS",
   "The Fire-Breathing Dragon Coloring Book": "https://www.amazon.com/Fire-Breathing-Dragon-Coloring-Book-Creatures/dp/B0DFMSLCJS",
